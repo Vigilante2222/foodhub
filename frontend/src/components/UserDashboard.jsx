@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import Nav from './NaV.JSX'
+import Nav from './Nav.JSX'
 import { categories } from '../category'
 import CategoryCard from './CategoryCard'
 import { FaCircleChevronLeft } from "react-icons/fa6";
@@ -22,7 +22,7 @@ function UserDashboard() {
   const [updatedItemsList,setUpdatedItemsList]=useState([])
 
 const handleFilterByCategory=(category)=>{
-if(category=="All"){
+if(category==="All"){
   setUpdatedItemsList(itemsInMyCity)
 }else{
   const filteredList=itemsInMyCity?.filter(i=>i.category===category)
@@ -76,14 +76,14 @@ setRightButton(element.scrollLeft+element.clientWidth<element.scrollWidth)
         updateButton(shopScrollRef,setShowLeftShopButton,setShowRightShopButton)
       })}
 
-  },[categories])
+  },[])
 
 
   return (
     <div className='w-screen min-h-screen flex flex-col gap-5 items-center bg-[#fff9f6] overflow-y-auto'>
       <Nav />
 
-      {searchItems && searchItems.length>0 && (
+      {/* {searchItems && searchItems.length>0 && (
         <div className='w-full max-w-6xl flex flex-col gap-5 items-start p-5 bg-white shadow-md rounded-2xl mt-4'>
 <h1 className='text-gray-900 text-2xl sm:text-3xl font-semibold border-b border-gray-200 pb-2'>
   Search Results
@@ -94,7 +94,26 @@ setRightButton(element.scrollLeft+element.clientWidth<element.scrollWidth)
   ))}
 </div>
         </div>
-      )}
+      )} */}
+
+      {searchItems && (
+  <div className='w-full max-w-6xl flex flex-col gap-5 items-start p-5 bg-white shadow-md rounded-2xl mt-4'>
+    <h1 className='text-gray-900 text-2xl sm:text-3xl font-semibold border-b border-gray-200 pb-2'>
+      Search Results
+    </h1>
+
+    {searchItems.length === 0 ? (
+      <p className="text-gray-500 italic">No matching items found.</p>
+    ) : (
+      <div className='w-full h-auto flex flex-wrap gap-6 justify-center'>
+        {searchItems.map((item)=>(
+          <FoodCard data={item} key={item._id}/>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
 
       <div className="w-full max-w-6xl flex flex-col gap-5 items-start p-[10px]">
 
